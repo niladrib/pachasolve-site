@@ -3,7 +3,9 @@
 
 Edit the page bodies in src/pages/*.html (and shared styles in src/assets),
 then run:  python3 build.py
-The finished site is written to docs/, which GitHub Pages serves.
+The finished pages are written to the top level of the repository, which
+GitHub Pages serves (main branch, / root). Never edit those generated files
+directly — edit src/ and rebuild.
 
 Inside page bodies, write {{root}} in front of internal links and asset paths
 (e.g. href="{{root}}contact/") so pages work at any folder depth.
@@ -13,7 +15,7 @@ import shutil
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
-OUT = ROOT / "docs"
+OUT = ROOT  # GitHub Pages serves the repository root
 
 SITE_URL = "https://www.pachasolve.com"
 # Logos are served from the Wix media CDN until local copies are added to src/assets/img/.
@@ -148,8 +150,15 @@ def page(slug, nav_key, title, desc, body):
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # Remove previously generated output (only paths this script owns).
+    generated = ["assets", "index.html", "404.html", "robots.txt", "sitemap.xml", "CNAME"]
+    generated += [slug for slug, *_ in PAGES if slug and slug != "404"]
+    for name in generated:
+        path = OUT / name
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.exists():
+            path.unlink()
     shutil.copytree(SRC / "assets", OUT / "assets")
     for slug, nav_key, title, desc in PAGES:
         name = slug or "index"
