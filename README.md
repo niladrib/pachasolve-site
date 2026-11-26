@@ -22,3 +22,7 @@ In page files, put `{{root}}` in front of internal links (for example `href="{{r
 ## Forms
 
 The contact form and the Insights sign-up post directly to the existing Google Forms, so responses and email notifications arrive exactly as before. If a question is added to either Google Form, its `entry.NNN` field name needs adding to the matching page.
+
+## Licence
+
+Copyright (c) 2026 Pacha Environmental Solutions LLC. All rights reserved. No permission is granted to copy or reuse any part of this repository or website; see [LICENSE](LICENSE).
