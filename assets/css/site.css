@@ -168,7 +168,8 @@ em { font-style: italic; }
 .hero .h1 + .lead { margin-top: 28px; }
 .hero .btn-row { margin-top: 40px; }
 .hero.home { padding: 104px 0 120px; border-bottom: 0; }
-.hero.home .hero-copy { max-width: 660px; }
+.hero.home .hero-copy { max-width: 640px; }
+.hero.home .h1 { max-width: 610px; }
 
 /* Framework strip */
 .frameworks { background: var(--white); padding: 56px 0 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
